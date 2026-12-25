@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b17">
 <meta name="description" content="Izo AI Hub — One Search. Endless Possibilities.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <title>Izo AI Hub — One Search. Endless Possibilities.</title>
 <style>
 :root{color-scheme:dark;--bg:#090b17;--panel:#121529;--muted:#a2a8c0;--line:#282c48;--white:#f5f6ff;--blue:#7ba5ff;--purple:#ad8aff}
@@ -61,7 +62,7 @@ const modes={
  news:{placeholder:'Find news...',note:'News search opens Google News results.',label:'News'}
 };
 let mode='web', history=[];
-try{const data=JSON.parse(localStorage.getItem('izo-history-v1')||'[]');if(Array.isArray(data))history=data.filter(x=>x&&typeof x.query==='string'&&Object.hasOwn(modes,x.mode)).slice(0,8)}catch{}
+try{const data=JSON.parse(localStorage.getItem('izo-history-v1')||'[]');if(Array.isArray(data))history=data.filter(x=>x&&typeof x.query==='string'&&Object.prototype.hasOwnProperty.call(modes,x.mode)).slice(0,8)}catch{}
 function save(){try{localStorage.setItem('izo-history-v1',JSON.stringify(history))}catch{}}
 function setMode(value){mode=value;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('query').placeholder=modes[mode].placeholder;$('modeNote').textContent=modes[mode].note;$('searchButton').textContent=mode==='ai'?'Ask →':'Search →';$('result').hidden=true;}
 function addHistory(query){history=[{query,mode},...history.filter(x=>x.query!==query||x.mode!==mode)].slice(0,8);save();renderHistory()}
