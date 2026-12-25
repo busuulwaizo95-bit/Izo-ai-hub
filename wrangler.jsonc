@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "izo-ai-hub-api",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGIN": "https://busuulwaizo95-bit.github.io",
+    "OPENAI_MODEL": "gpt-4o-mini"
+  },
+  "ratelimits": [
+    {
+      "name": "AI_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
+}
