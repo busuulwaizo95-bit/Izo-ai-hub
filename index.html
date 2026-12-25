@@ -9,6 +9,7 @@
 <title>Izo AI Hub — One Search. Endless Possibilities.</title>
 <style>
 :root{color-scheme:dark;--bg:#090b17;--panel:#121529;--muted:#a2a8c0;--line:#282c48;--white:#f5f6ff;--blue:#7ba5ff;--purple:#ad8aff}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 14px;border-radius:8px;background:#f5f6ff;color:#090b17;font-weight:700}.skip-link:focus{top:12px}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 12% 25%,#152456 0,transparent 45%),radial-gradient(ellipse at 90% 16%,#291b50 0,transparent 40%),var(--bg);color:var(--white)}
 button,input,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #a9c1ff;outline-offset:4px}a{color:var(--blue)}header{max-width:1200px;width:100%;margin:auto auto 0;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--white);font-weight:750;text-decoration:none;letter-spacing:-.3px}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;box-shadow:0 5px 25px #6658ff45;background:linear-gradient(145deg,#6396ff,#a575f5);font-size:23px;font-weight:850;line-height:1;color:white}.quiet{min-height:44px;background:transparent;border:1px solid #34364e;border-radius:10px;padding:0 13px;color:#d0d4e7}.quiet:hover{background:#ffffff0d}
 main{flex:1;width:min(100%,780px);margin:auto;padding:58px 24px 42px;text-align:center}.hero-mark{display:grid;place-items:center;margin:0 auto 19px;width:70px;height:70px;border-radius:23px;background:linear-gradient(145deg,#719bff 0%,#8e72f4 65%,#bb8bff 100%);box-shadow:0 0 70px #765cf64f,inset 0 0 0 1px #ffffff50;color:#fff;font-size:46px;font-weight:850;line-height:1;transform:rotate(-8deg)}.hero-mark span{transform:rotate(8deg)}h1{margin:0;font-size:clamp(40px,8vw,70px);font-weight:800;line-height:1.08;letter-spacing:-3px;background:linear-gradient(105deg,#ecf2ff 12%,#8ba8ff 46%,#c1a3ff 88%);background-clip:text;-webkit-background-clip:text;color:transparent}.slogan{margin:14px 0 8px;font-weight:650;font-size:clamp(18px,3.4vw,24px);letter-spacing:-.5px}.intro{color:var(--muted);margin:0 0 32px}
@@ -17,18 +18,19 @@ main{flex:1;width:min(100%,780px);margin:auto;padding:58px 24px 42px;text-align:
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to search</a>
 <header>
 <a href="./" class="brand"><span class="mark" aria-hidden="true">i</span> Izo AI Hub</a>
 <button id="historyToggle" class="quiet" type="button" aria-expanded="false" aria-controls="historyPanel">History</button>
 </header>
-<main>
+<main id="main">
 <div class="hero-mark" aria-hidden="true"><span>i</span></div>
 <h1>IZO AI HUB</h1>
 <p class="slogan">One Search. Endless Possibilities.</p>
-<p class="intro">Discover the web, explore ideas and find what matters.</p>
+<p class="intro">Search the web, explore ideas and find what matters.</p>
 <nav class="tabs" aria-label="Search categories">
 <button class="tab" type="button" data-mode="web" aria-pressed="true">Web</button>
-<button class="tab" type="button" data-mode="ai" aria-pressed="false">✦ AI Answers</button>
+<button class="tab" type="button" data-mode="ai" aria-pressed="false">✦ AI Answers preview</button>
 <button class="tab" type="button" data-mode="images" aria-pressed="false">Images</button>
 <button class="tab" type="button" data-mode="news" aria-pressed="false">News</button>
 </nav>
@@ -57,14 +59,14 @@ main{flex:1;width:min(100%,780px);margin:auto;padding:58px 24px 42px;text-align:
 const $=id=>document.getElementById(id);
 const modes={
  web:{placeholder:'Search the web...',note:'Web search opens Google results. Izo is a search portal prototype.',label:'Web'},
- ai:{placeholder:'Ask any question...',note:'AI Answers is a preview only. No AI service is connected.',label:'AI Answers'},
+ ai:{placeholder:'Ask a question...',note:'AI Answers is a preview only. No AI service is connected.',label:'AI Answers'},
  images:{placeholder:'Find images...',note:'Image search opens Google Images results.',label:'Images'},
  news:{placeholder:'Find news...',note:'News search opens Google News results.',label:'News'}
 };
 let mode='web', history=[];
 try{const data=JSON.parse(localStorage.getItem('izo-history-v1')||'[]');if(Array.isArray(data))history=data.filter(x=>x&&typeof x.query==='string'&&Object.prototype.hasOwnProperty.call(modes,x.mode)).slice(0,8)}catch{}
 function save(){try{localStorage.setItem('izo-history-v1',JSON.stringify(history))}catch{}}
-function setMode(value){mode=value;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('query').placeholder=modes[mode].placeholder;$('modeNote').textContent=modes[mode].note;$('searchButton').textContent=mode==='ai'?'Ask →':'Search →';$('result').hidden=true;}
+function setMode(value){mode=value;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('query').placeholder=modes[mode].placeholder;$('modeNote').textContent=modes[mode].note;$('searchButton').textContent=mode==='ai'?'Preview →':'Search →';$('result').hidden=true;}
 function addHistory(query){history=[{query,mode},...history.filter(x=>x.query!==query||x.mode!==mode)].slice(0,8);save();renderHistory()}
 function renderHistory(){const list=$('historyList');list.replaceChildren();if(!history.length){const p=document.createElement('p');p.textContent='No searches yet.';list.append(p)}history.forEach(item=>{let b=document.createElement('button');b.type='button';b.className='history-item';let q=document.createElement('span');q.textContent=item.query;let cat=document.createElement('small');cat.textContent=modes[item.mode].label;b.append(q,cat);b.onclick=()=>{setMode(item.mode);$('query').value=item.query;$('query').focus()};list.append(b)});}
 function searchUrl(query,category){return 'https://www.google.com/search?q='+encodeURIComponent(query)+(category==='images'?'&tbm=isch':category==='news'?'&tbm=nws':'')}
